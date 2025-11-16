@@ -1,10 +1,13 @@
+import errors from '../constants/errors.js';
+import { AppError } from '../types/error.js';
 import dotenv from 'dotenv';
 
 dotenv.config()
 
-function checkEnvVarExistence(envVar: string | null): string {
+function checkEnvVarExistence(envVar: string | undefined): string {
     if (!envVar) {
-        throw new Error('');    // change later
+        const {responseCode, errorCode, defaultMessage} = errors['9999'];
+        throw new AppError(responseCode, errorCode, defaultMessage);
     }
 
     return envVar;
@@ -13,11 +16,15 @@ function checkEnvVarExistence(envVar: string | null): string {
 interface Config {
     port: number;
     nodeEnv: string;
+    llmModel: string;
+    llmKey: string;
 }
 
 const config: Config = {
     port: Number(process.env.PORT) || 3001,
-    nodeEnv: process.env.NODE_ENV || 'dev'
+    nodeEnv: process.env.NODE_ENV || 'dev',
+    llmModel: checkEnvVarExistence(process.env.LLM_MODEL),
+    llmKey: checkEnvVarExistence(process.env.GEMINI_API_KEY)
 }
 
 export default config;
