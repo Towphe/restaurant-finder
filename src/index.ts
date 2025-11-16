@@ -8,7 +8,7 @@ const app = express();
 
 app.use(express.json());
 
-app.get('/', (_:Request, res: Response) => {
+app.get('/health', (_:Request, res: Response) => {
     res.json({
         status: 'up'
     });
