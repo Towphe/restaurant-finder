@@ -1,3 +1,4 @@
+import { ZodError } from "zod";
 import errors from "../constants/errors.js";
 import { AppError } from "../types/error.js";
 import { Request, Response, NextFunction } from "express";
@@ -18,7 +19,14 @@ function handleError (
         errorCode = error.errorCode;
         message = error.message;
         data = error.data;
-    } else {
+    } else if (error instanceof ZodError) {
+        const err = errors['0003'];
+        responseCode = err.responseCode;
+        errorCode = err.errorCode;
+        message = 'Error parsing Zod schema';
+        data = JSON.parse(error.message);
+    }
+    else {
         responseCode = errors['9999'].responseCode;
         errorCode = errors['9999'].errorCode;
         if (error instanceof Error) {
