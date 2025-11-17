@@ -1,4 +1,4 @@
-import { ErrorInfo } from "@/types/error.js";
+import { ErrorInfo } from "../types/error.js";
 
 const errors: {[id: string]: ErrorInfo} = {};
 errors['0001'] = {
@@ -16,6 +16,11 @@ errors['0003'] = {
     errorCode: '0003',
     defaultMessage: 'Invalid request. Check your input.'
 };
+errors['0004'] = {
+    responseCode: 500,
+    errorCode: '0004',
+    defaultMessage: 'Failure in LLM generation. Please try again.'
+}
 errors['9999'] = {
     responseCode: 500,
     errorCode: '9999',
