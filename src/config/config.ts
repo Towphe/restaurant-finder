@@ -18,13 +18,17 @@ interface Config {
     nodeEnv: string;
     llmModel: string;
     llmKey: string;
+    fourSquareAPIURL: string;
+    fourSquareBearerToken: string
 }
 
 const config: Config = {
     port: Number(process.env.PORT) || 3001,
     nodeEnv: process.env.NODE_ENV || 'dev',
     llmModel: checkEnvVarExistence(process.env.LLM_MODEL),
-    llmKey: checkEnvVarExistence(process.env.GEMINI_API_KEY)
+    llmKey: checkEnvVarExistence(process.env.GEMINI_API_KEY),
+    fourSquareAPIURL: checkEnvVarExistence(process.env.FOURSQUARE_API_URL),
+    fourSquareBearerToken: checkEnvVarExistence(process.env.FOURSQUARE_BEARER)
 }
 
 export default config;
