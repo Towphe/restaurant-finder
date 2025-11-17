@@ -1,8 +1,7 @@
 import express, { Request, Response } from 'express';
 import config from './config/config.js';
 import handleError from './middleware/errorHandler.js';
-import { AppError } from './types/error.js';
-import errors from './constants/errors.js';
+import agentRouter from './routes/agent.js';
 
 const app = express();
 
@@ -13,6 +12,8 @@ app.get('/health', (_:Request, res: Response) => {
         status: 'up'
     });
 })
+
+app.use('/api', agentRouter);
 
 app.use(handleError)
 
