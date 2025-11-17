@@ -43,7 +43,7 @@ export class AgentService {
         - sort: Specifies the order in which results are listed. Set to "RELEVANCE" by default.
         - limit: The number of results to return, up to 50. Defaults to 10.
 
-        Format the query information as a JSON string. Return a JSON string that can be parsed by Javascript. Do not include line breaks nor a "json" header at the start of the JSON string.
+        Format the query information as a JSON string. Return a JSON string that can be parsed by Javascript. Do not include line breaks nor a "\`\`\`json" header at the start of the JSON string.
         `
 
         const result = await queryLLM(prompt, systemInstruction);
@@ -52,6 +52,8 @@ export class AgentService {
             const {responseCode, errorCode, defaultMessage} = errors['0004'];
             throw new AppError(responseCode, errorCode, defaultMessage);
         }
+
+        console.log(result)
 
         return result;
     }
